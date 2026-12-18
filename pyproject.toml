@@ -55,6 +55,7 @@ judge = ["layoutlens>=3.0.0,<5"]
 "Bug Reports" = "https://github.com/gojiplus/uijudge-bench/issues"
 "Changelog" = "https://github.com/gojiplus/uijudge-bench/blob/main/CHANGELOG.md"
 "Dataset" = "https://huggingface.co/datasets/gojiberries/uijudge-bench"
+Documentation = "https://github.com/gojiplus/uijudge-bench/tree/main/docs"
 
 [dependency-groups]
 dev = [
