@@ -34,8 +34,8 @@ lint:
 fmt:
 	uv run ruff format uijudge/ tests/
 
-test:
-	LITELLM_LOCAL_MODEL_COST_MAP=True uv run pytest
+test: test-offline
+	LITELLM_LOCAL_MODEL_COST_MAP=True uv run pytest -m browser
 
 test-offline:
 	LITELLM_LOCAL_MODEL_COST_MAP=True uv run pytest -m "not browser"

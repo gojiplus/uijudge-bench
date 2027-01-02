@@ -68,7 +68,9 @@ jobs:
         run: uv run playwright install chromium --with-deps
 
       - name: Run tests
-        run: uv run pytest -v
+        run: |
+          uv run pytest -v
+          uv run pytest -v -m browser
 
       - name: Build distributions
         run: uv build
@@ -84,15 +86,26 @@ jobs:
         run: uvx --from twine==7.0.0 twine check dist/*
 
       - name: Upload distributions
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: dist
           path: dist/
           if-no-files-found: error
 
-  publish:
+  release:
     needs: build
-    if: github.event_name == 'push' || inputs.publish
+    if: github.event_name == 'push'
+    uses: gojiplus/py-canon/.github/workflows/reusable-release.yml@v1
+    permissions:
+      contents: write
+    with:
+      github-release: false
+      test-python-version: "3.14"
+
+  publish:
+    needs: [build, release]
+    if: ${{ !cancelled() && needs.build.result == 'success' && (needs.release.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.publish)) }}  # codespell:ignore cancelled
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: pypi

@@ -24,7 +24,7 @@ import random
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import Callable, Sequence
 
 
 def _as_floats(values: Sequence[Any]) -> list[float]:
@@ -42,7 +42,7 @@ def bootstrap_ci(
     n_resamples: int = 10_000,
     alpha: float = 0.05,
     seed: int = 0,
-    statistic=None,
+    statistic: Callable[[list[Any]], float] | None = None,
 ) -> tuple[float, float]:
     """Percentile bootstrap CI for a scalar statistic of ``values``.
 
@@ -91,7 +91,7 @@ def cluster_bootstrap_ci(
     n_resamples: int = 10_000,
     alpha: float = 0.05,
     seed: int = 0,
-    statistic=None,
+    statistic: Callable[[list[Any]], float] | None = None,
 ) -> tuple[float, float]:
     """Percentile bootstrap CI that resamples whole clusters.
 

@@ -119,10 +119,11 @@ performance. No further paid model run is admissible until the screenshot-frame 
 
 `.github/workflows/ci.yml` runs the same checks on every push/PR to `main`:
 
-- **lint job** — `ruff check` + `ruff format --check` over `uijudge/` and `tests/`.
-- **test job** — matrix over Python 3.12, 3.13, and 3.14: locked sync,
-  `playwright install chromium --with-deps`, then `uv run pytest -v` (offline **and**
-  browser-marked tests). This mirrors steps 1–2 above in a clean CI runner.
+- **Shared checks** run strict Preen, Pyright, Ruff and offline tests through py-canon.
+- **Browser and offline tests** run on Python 3.14 and 3.15. The required matrix jobs
+  install Chromium, then run `uv run pytest` and `uv run pytest -m browser` separately.
+  Use `make test` locally for both groups.
+- **Lint** checks docstrings and verifies formatting and imports for the package and tests.
 - **package job** — builds the wheel and sdist, validates their metadata with Twine, then
   installs only the wheel in a fresh environment and checks import/version parity.
 

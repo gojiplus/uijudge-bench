@@ -151,14 +151,13 @@ async def open_page(
 
     Args:
         source: A URL (``http``/``https``/``file``) or a path to a local HTML file.
-        viewport: Viewport name.
+        viewport: Viewport name. An unknown name raises ``ValueError`` during resolution.
         timeout: Default navigation/action timeout in milliseconds.
 
     Yields:
         The loaded page, ready for screenshots or script injection.
 
     Raises:
-        ValueError: If the viewport is unknown.
         FileNotFoundError: If ``source`` is a local path that does not exist.
     """
     viewport_config = resolve_viewport(viewport)

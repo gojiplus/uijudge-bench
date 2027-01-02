@@ -253,7 +253,7 @@ def make_handler(pairs: list[dict[str, Any]], judgments_dir: Path | str):
     pairs_by_id = {p["pair_id"]: p for p in pairs}
 
     class Handler(BaseHTTPRequestHandler):
-        def log_message(self, *args):  # keep the test output quiet
+        def log_message(self, format: str, *args: object) -> None:  # keep the test output quiet
             pass
 
         def _send(self, body: str, status: int = 200, ctype: str = "text/html; charset=utf-8"):
