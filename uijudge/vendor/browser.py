@@ -13,13 +13,16 @@ import logging
 import socket
 import socketserver
 import threading
-from collections.abc import AsyncIterator, Iterator
 from contextlib import ExitStack, asynccontextmanager, contextmanager
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING
 from urllib.parse import urlparse
 
 from playwright.async_api import Page, async_playwright
+
+if TYPE_CHECKING:
+    from collections.abc import AsyncIterator, Iterator
 
 logger = logging.getLogger("uijudge.vendor.browser")
 

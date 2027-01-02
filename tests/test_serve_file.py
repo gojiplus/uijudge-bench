@@ -3,11 +3,14 @@
 import socket
 import urllib.error
 import urllib.request
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
 from uijudge.vendor.browser import serve_file
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def _get(url: str) -> tuple[int, bytes]:

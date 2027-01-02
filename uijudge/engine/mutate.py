@@ -30,11 +30,14 @@ from __future__ import annotations
 import random
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 from bs4 import BeautifulSoup
-from bs4.element import Tag
 
 from .wcag import pick_color_for_ratio
+
+if TYPE_CHECKING:
+    from bs4.element import Tag
 
 # Severity -> parameter bands. Each mutator reads what it needs.
 SEVERITIES = ("mild", "moderate", "severe")

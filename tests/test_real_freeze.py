@@ -17,7 +17,7 @@ import http.server
 import json
 import socket
 import threading
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -25,6 +25,9 @@ from uijudge.engine.freeze import Freezer
 from uijudge.engine.real_mutate import applicable_classes, real_mutate
 from uijudge.engine.verify import Verifier
 from uijudge.schema import validate_page_record
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 pytestmark = pytest.mark.browser
 

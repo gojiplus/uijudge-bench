@@ -1,10 +1,13 @@
 """Tests for label-file loading behavior."""
 
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
 from uijudge.labels import read_items
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def test_read_items_rejects_missing_file(tmp_path: Path) -> None:

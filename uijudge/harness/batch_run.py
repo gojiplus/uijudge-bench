@@ -83,7 +83,7 @@ def _source_provenance() -> dict:
                 ["git", "status", "--porcelain"], cwd=root, text=True, stderr=subprocess.DEVNULL
             ).strip()
         )
-    except (OSError, subprocess.CalledProcessError):
+    except OSError, subprocess.CalledProcessError:
         commit = None
         dirty = None
     return {

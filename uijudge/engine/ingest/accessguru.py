@@ -120,7 +120,7 @@ def _primary_sc(wcag_reference: str) -> str | None:
     """Return the first WCAG SC code (``x.y.z``) referenced by a row, or None."""
     try:
         refs = ast.literal_eval(wcag_reference)
-    except (ValueError, SyntaxError):
+    except ValueError, SyntaxError:
         return None
     for entry in refs if isinstance(refs, list) else []:
         m = _SC_RE.match(str(entry).strip())

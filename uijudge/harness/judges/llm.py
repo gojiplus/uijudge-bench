@@ -31,13 +31,15 @@ from dataclasses import dataclass, field
 from functools import cache
 from pathlib import Path
 from random import Random
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
 
 from ...criteria import L2_VOCABULARY_VERSION, render_track_vocabulary
-from ...schema import Item
 from ..criterion_context import render_criterion_context
 from ..screenshot_contract import find_item_screenshot, normalize_l3_answer_to_page
 from .aggregate import aggregate_runs
+
+if TYPE_CHECKING:
+    from ...schema import Item
 
 PROMPTS_DIR = Path(__file__).resolve().parents[1] / "prompts"
 

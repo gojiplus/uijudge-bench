@@ -9,7 +9,7 @@ invariance, and directional behavioral tests. Every other status remains explici
 from __future__ import annotations
 
 from collections import Counter, defaultdict
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..criteria import (
     WCAG_CONFORMANCE_LEVELS,
@@ -18,7 +18,9 @@ from ..criteria import (
     WCAG_STANDARD_VERSION,
     WCAG_SUCCESS_CRITERIA,
 )
-from ..schema import Item
+
+if TYPE_CHECKING:
+    from ..schema import Item
 
 COVERAGE_STATUSES = (
     "covered",
