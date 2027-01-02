@@ -2043,6 +2043,11 @@ docs = [
     { name = "sphinx" },
     { name = "sphinx-copybutton" },
 ]
+test = [
+    { name = "jsonschema" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -2051,8 +2056,8 @@ requires-dist = [
     { name = "layoutlens", specifier = ">=3.0.0,<5" },
     { name = "layoutlens", marker = "extra == 'judge'", specifier = ">=3.0.0,<5" },
     { name = "litellm", specifier = ">=1.93.2" },
-    { name = "pillow", specifier = ">=10.4.0" },
-    { name = "playwright", specifier = ">=1.48.0" },
+    { name = "pillow", specifier = ">=12.0.0" },
+    { name = "playwright", specifier = ">=1.61.0" },
 ]
 provides-extras = ["judge"]
 
@@ -2072,6 +2077,11 @@ docs = [
     { name = "py-canon", git = "https://github.com/gojiplus/py-canon?rev=v1" },
     { name = "sphinx", specifier = ">=8" },
     { name = "sphinx-copybutton" },
+]
+test = [
+    { name = "jsonschema", specifier = ">=4.0.0" },
+    { name = "pytest", specifier = ">=7.0.0" },
+    { name = "pytest-asyncio", specifier = ">=0.21.0" },
 ]
 
 [[package]]

@@ -34,12 +34,12 @@ classifiers = [
 ]
 requires-python = ">=3.14"
 dependencies = [
-    "playwright>=1.48.0",
+    "playwright>=1.61.0",
     "litellm>=1.93.2",
     "httpx>=0.28.0",
     "beautifulsoup4>=4.12.0",
     # Pixel-confinement grounding gate (engine.verify._confinement_verdict).
-    "pillow>=10.4.0",
+    "pillow>=12.0.0",
     # Single measurement source (docs/SCORERS.md): the keyless geometry/contrast
     # scorers and the layout/WCAG rules floors.
     "layoutlens>=3.0.0,<5",
@@ -69,10 +69,13 @@ dev = [
     "pyright>=1.1.390",
     "pydoclint>=0.9.1",
     "pre-commit>=4",
+    { include-group = "test" },
+    "ruff>=0.7.0",
+]
+test = [
     "pytest>=7.0.0",
     "pytest-asyncio>=0.21.0",
     "jsonschema>=4.0.0",
-    "ruff>=0.7.0",
 ]
 
 
