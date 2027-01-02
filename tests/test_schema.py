@@ -335,18 +335,25 @@ def _emitted_items() -> list[dict]:
         return [json.loads(line) for line in f if line.strip()]
 
 
-def test_every_emitted_item_matches_json_schema():
+@pytest.fixture(scope="module")
+def item_validator():
+    """Check the schema once before applying it to every emitted item."""
     schema = json.loads((SCHEMAS_DIR / "item.schema.json").read_text())
+    validator = jsonschema.validators.validator_for(schema)
+    validator.check_schema(schema)
+    return validator(schema)
+
+
+def test_every_emitted_item_matches_json_schema(item_validator):
     items = _emitted_items()
     if not items:
         pytest.skip("labels/items.jsonl is empty; run `make ingest` / `make corpus-synth`")
     for raw in items:
-        jsonschema.validate(raw, schema)
+        item_validator.validate(raw)
 
 
-def test_json_schema_accepts_computed_door_and_layout_namespace():
+def test_json_schema_accepts_computed_door_and_layout_namespace(item_validator):
     """Explicit regression for the two P2 additions the committed schema must accept."""
-    schema = json.loads((SCHEMAS_DIR / "item.schema.json").read_text())
     items = _emitted_items()
     if not items:
         pytest.skip("labels/items.jsonl is empty")
@@ -355,7 +362,7 @@ def test_json_schema_accepts_computed_door_and_layout_namespace():
     assert computed, "expected some computed-door (L4) items in the corpus"
     assert layout_ns, "expected some layout: criterion-namespace items in the corpus"
     for raw in computed + layout_ns:
-        jsonschema.validate(raw, schema)
+        item_validator.validate(raw)
 
 
 # --- page record ---------------------------------------------------------------

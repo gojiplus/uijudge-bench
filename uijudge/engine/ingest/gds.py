@@ -33,7 +33,7 @@ from ._common import IngestStats, iso_today, replace_source_items, write_page, w
 TESTS_URL = "https://raw.githubusercontent.com/alphagov/accessibility-tool-audit/master/tests.json"
 SOURCE = "gds-accessibility-tool-audit"
 LICENSE = "MIT"
-LICENSE_URL = "https://github.com/alphagov/accessibility-tool-audit/blob/master/LICENSE"
+LICENSE_URL = "https://github.com/alphagov/accessibility-tool-audit/blob/gh-pages/LICENSE"
 REPO_URL = "https://github.com/alphagov/accessibility-tool-audit"
 BUCKET = "ingested"
 
