@@ -22,7 +22,8 @@ jobs:
     uses: gojiplus/py-canon/.github/workflows/reusable-ci.yml@v1
     with:
       python-versions: '["3.14", "3.15"]'
-      wheel-import: uijudge
+      # The benchmark data ships separately. The package job tests the installed API.
+      run-wheel: false
       run-preen: true
       run-pydoclint: true
 
@@ -125,3 +126,10 @@ jobs:
           'import importlib.metadata as metadata; import uijudge;
           assert uijudge.__version__ == metadata.version("uijudge-bench");
           print(f"uijudge-bench {uijudge.__version__}")'
+
+      - name: Verify the installed scoring, schema, and statistics APIs
+        run: |
+          python="$RUNNER_TEMP/uijudge-package-smoke/bin/python"
+          uv pip install --python "$python" --group test
+          cd "$RUNNER_TEMP"
+          "$python" -P -m pytest --import-mode=append "$GITHUB_WORKSPACE"/tests/test_{schema,labels,scoring,scoring_behavioral,scoring_levels,stats,version}.py
