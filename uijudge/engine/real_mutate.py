@@ -229,7 +229,7 @@ def _element_background(target: dict) -> tuple[int, int, int]:
     raw = (target.get("styles") or {}).get("background", "")
     try:
         rgb = parse_css_color(raw)
-    except (ValueError, TypeError):
+    except ValueError, TypeError:
         return (255, 255, 255)
     # Transparent background -> the effective backdrop is unknown; assume the page's white.
     if raw.replace(" ", "").endswith(",0)") or "rgba(0,0,0,0)" in raw.replace(" ", ""):

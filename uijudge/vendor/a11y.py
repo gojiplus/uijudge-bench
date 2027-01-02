@@ -14,12 +14,14 @@ from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from functools import lru_cache
 from importlib import resources
-from pathlib import Path
-from typing import Any
-
-from playwright.async_api import Page
+from typing import TYPE_CHECKING, Any
 
 from .browser import open_page
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    from playwright.async_api import Page
 
 logger = logging.getLogger("uijudge.vendor.a11y")
 

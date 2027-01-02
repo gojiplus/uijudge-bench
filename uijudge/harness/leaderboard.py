@@ -11,11 +11,13 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from ..schema import Item
 from .scoring import _per_item_correct, score_all
 from .stats import mcnemar
+
+if TYPE_CHECKING:
+    from ..schema import Item
 
 
 def _headline_metric(level_block: dict[str, Any], level: str) -> tuple[str, Any]:

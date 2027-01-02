@@ -14,11 +14,13 @@ a site-wide conformance claim.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ...criteria import parse_criterion
-from ...schema import Item
-from ..runner import PageAssets
+
+if TYPE_CHECKING:
+    from ...schema import Item
+    from ..runner import PageAssets
 
 CRITERION_TO_DEFECT_CLASS: dict[str, str] = {
     "wcag:1.4.3": "contrast",

@@ -12,15 +12,18 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from PIL import Image
 
-from ..schema import Item
 from ..standards.wcag22 import criterion_modality
 from ..vendor.browser import resolve_viewport
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from ..schema import Item
 
 CAPTURE_SCHEMA_VERSION = 2
 JUDGE_SCREENSHOT_VERSION = "v2"
@@ -139,7 +142,7 @@ def _audit_one(
         metadata = json.loads(sidecar.read_text(encoding="utf-8"))
         with Image.open(shot) as image:
             width, height = image.size
-    except (OSError, TypeError, ValueError):
+    except OSError, TypeError, ValueError:
         return ["invalid_capture_bundle"]
     if not isinstance(metadata, dict):
         return ["invalid_capture_metadata"]

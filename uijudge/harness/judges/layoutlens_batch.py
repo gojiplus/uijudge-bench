@@ -29,12 +29,10 @@ screenshot — yield an unknown row directly, without entering a batch.
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
 
-from ...schema import Item
 from ..screenshot_contract import audit_instrument_inputs, normalize_l3_answer_to_page, require_valid_instrument
 from .aggregate import aggregate_runs
 from .llm import (
@@ -47,6 +45,11 @@ from .llm import (
     parse_response,
     resolve_max_tokens,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
+
+    from ...schema import Item
 
 DEFAULT_BATCH_OUTPUT_DIR = Path(__file__).resolve().parents[3] / "layoutlens_output"
 
@@ -232,7 +235,7 @@ class LayoutLensBatchJudge:
                 manifest = json.loads(path.read_text(encoding="utf-8"))
                 fingerprint = manifest.get("fingerprint")
                 recorded_ids = {item_id for job in manifest.get("jobs", []) for item_id in job.get("ids", [])}
-            except (OSError, TypeError, ValueError):
+            except OSError, TypeError, ValueError:
                 continue
             if (
                 isinstance(fingerprint, str)
