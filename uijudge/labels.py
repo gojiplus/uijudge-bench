@@ -13,6 +13,8 @@ DEFAULT_LABELS_FILE = Path(__file__).resolve().parents[1] / "labels" / "items.js
 def read_items(path: Path | str = DEFAULT_LABELS_FILE) -> list[Item]:
     """Read and validate every item from a JSONL labels file.
 
+    The item validator raises ``SchemaValidationError`` for an invalid line.
+
     Args:
         path: Path to the JSONL file (defaults to ``<repo>/labels/items.jsonl``).
 
@@ -21,7 +23,6 @@ def read_items(path: Path | str = DEFAULT_LABELS_FILE) -> list[Item]:
 
     Raises:
         FileNotFoundError: If the labels file does not exist.
-        SchemaValidationError: If any line fails validation.
     """
     path = Path(path)
     if not path.exists():

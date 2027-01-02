@@ -101,16 +101,16 @@ def _finding_from_rule(rule: dict[str, Any]) -> A11yFinding:
 
 
 class AxeAuditor:
-    """Runs axe-core against a Playwright page and returns structured findings.
-
-    Args:
-        run_only: Optional list of axe tags to restrict the run to (e.g.
-            ``["wcag2a", "wcag2aa"]``). ``None`` uses axe defaults (all rules).
-        disabled_rules: Optional list of rule ids to disable.
-    """
+    """Runs axe-core against a Playwright page and returns structured findings."""
 
     def __init__(self, run_only: list[str] | None = None, disabled_rules: list[str] | None = None):
-        """Initialize the auditor with optional tag and rule filters."""
+        """Initialize the auditor with optional tag and rule filters.
+
+        Args:
+            run_only: Optional list of axe tags to restrict the run to (e.g.
+                ``["wcag2a", "wcag2aa"]``). ``None`` uses axe defaults (all rules).
+            disabled_rules: Optional list of rule ids to disable.
+        """
         self.run_only = run_only
         self.disabled_rules = disabled_rules or []
 

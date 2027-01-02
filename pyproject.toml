@@ -58,7 +58,17 @@ Issues = "https://github.com/gojiplus/uijudge-bench/issues"
 Documentation = "https://github.com/gojiplus/uijudge-bench/tree/main/docs"
 
 [dependency-groups]
+docs = [
+    "sphinx>=8",
+    "py-canon @ git+https://github.com/gojiplus/py-canon@v1",
+    "furo",
+    "myst-parser",
+    "sphinx-copybutton",
+]
 dev = [
+    "pyright>=1.1.390",
+    "pydoclint>=0.9.1",
+    "pre-commit>=4",
     "pytest>=7.0.0",
     "pytest-asyncio>=0.21.0",
     "jsonschema>=4.0.0",
@@ -76,7 +86,7 @@ testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_functions = ["test_*"]
 asyncio_mode = "auto"
-addopts = ["-v", "--tb=short", "--strict-markers", "--strict-config", "-ra"]
+addopts = ["-m", "not browser", "-v", "--tb=short", "--strict-markers", "--strict-config", "-ra"]
 markers = [
     "browser: Tests that launch a real chromium browser (require playwright install)",
     "network: Tests that require network access",
@@ -87,6 +97,19 @@ filterwarnings = [
 ]
 log_level = "INFO"
 xfail_strict = true
+
+[tool.pyright]
+include = ["uijudge"]
+typeCheckingMode = "standard"
+
+[tool.pydoclint]
+style = "google"
+arg-type-hints-in-docstring = false
+check-return-types = false
+check-yield-types = false
+check-class-attributes = false
+allow-init-docstring = true
+exclude = '\.venv|tests|docs'
 
 [tool.ruff]
 line-length = 120
@@ -134,3 +157,7 @@ ignore-words-list = "fpr,cleanp,ans,unparseable"
 builtin = "clear,rare,en-GB_to_en-US"
 # Preserve source criterion names and the upstream license filename.
 ignore-regex = '''"colour-and-contrast": "Colour and Contrast"|\bLICENCE\b'''
+
+[tool.preen]
+# The benchmark publishes its documentation in the repository.
+require_pages = false

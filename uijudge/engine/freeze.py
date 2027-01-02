@@ -255,7 +255,7 @@ class Freezer:
             rels = {r.lower() for r in (link.get("rel") or [])}
             if "stylesheet" in rels:
                 href = link.get("href")
-                if not href:
+                if not isinstance(href, str) or not href:
                     link.decompose()
                     continue
                 res = await self._fetch_resource(page, urljoin(base_url, href))
@@ -272,15 +272,15 @@ class Freezer:
                 link.replace_with(style)
                 stats["css_inlined"] += 1
                 stats["bytes"] += len(css_text)
-            elif rels & _STRIP_LINK_RELS or link.get("href", "").startswith(("http://", "https://", "//")):
+            elif rels & _STRIP_LINK_RELS or str(link.get("href", "")).startswith(("http://", "https://", "//")):
                 link.decompose()
 
         # Neutralise url() references inside inline <style> blocks and style attributes.
         for style in soup.find_all("style"):
             if style.string:
-                style.string.replace_with(self._strip_css_urls(style.string))
+                style.string = self._strip_css_urls(str(style.string))
         for t in soup.find_all(style=True):
-            t["style"] = self._strip_css_urls(t["style"])
+            t["style"] = self._strip_css_urls(str(t["style"]))
 
         # Inline <img> as data URIs (respecting caps); strip srcset (responsive variants).
         for img in soup.find_all("img"):
@@ -289,7 +289,7 @@ class Freezer:
             for source in soup.find_all("source"):
                 if source.has_attr("srcset"):
                     del source["srcset"]
-            src = img.get("src", "")
+            src = str(img.get("src", ""))
             if src.startswith("data:"):
                 continue
             if not src:
@@ -315,7 +315,7 @@ class Freezer:
         # Final safety net: neutralise any remaining resource attribute that is still off-page.
         for t in soup.find_all(["img", "source", "video", "audio", "track", "input"]):
             for attr in ("src", "poster"):
-                val = t.get(attr, "")
+                val = str(t.get(attr, ""))
                 if val.startswith(("http://", "https://", "//")):
                     t[attr] = _TRANSPARENT_PX if t.name in ("img", "source") else ""
         return stats
@@ -346,7 +346,7 @@ class Freezer:
         if body is None:
             return
         n = 0
-        used = {t["id"] for t in soup.find_all(id=True)}
+        used = {str(t["id"]) for t in soup.find_all(id=True)}
         for tag in body.find_all(True):
             if tag.name in ("script", "style"):
                 continue

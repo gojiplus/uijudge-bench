@@ -33,6 +33,9 @@ def _units(data: ReliabilityData) -> list[list[Hashable]]:
 
     Returns:
         One list of present (non-``None``) values per unit column.
+
+    Raises:
+        ValueError: If the coders supplied rows of unequal length.
     """
     if not data:
         return []
@@ -63,6 +66,10 @@ def _coincidence_matrix(
     Each multiply-coded unit (>= 2 present values) contributes each ordered pair
     of its values with weight ``1 / (m_u - 1)`` so the unit adds exactly ``m_u``
     to the marginals.
+
+    Args:
+        data: Each row contains the labels assigned by one coder.
+        level: Measurement level for the agreement calculation.
 
     Returns:
         ``(o, n_marginals, n)`` where ``o[c][k]`` is the coincidence count,

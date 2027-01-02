@@ -262,6 +262,10 @@ class LLMJudge:
         item describing the calls that would happen. Otherwise it invokes ``litellm.acompletion``
         once per (item, run), parses each response, and aggregates ``n_runs`` into one row.
 
+        Args:
+            items: Benchmark items to judge in order.
+            dry_run: Return a call plan without contacting the model.
+
         Returns:
             One result row per item with ``item_id``, ``answer``, ``confidence``, ``judge``,
             ``refused``, plus ``runs`` (per-run detail) and ``agreement`` (across-run stats).

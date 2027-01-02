@@ -114,7 +114,7 @@ def _ids_matching(soup: Soup, prefix: str) -> list[str]:
     """Return, in document order, the ids of tags whose id starts with ``prefix``."""
     out = []
     for tag in soup.find_all(id=True):
-        tid = tag.get("id", "")
+        tid = str(tag.get("id", ""))
         if tid.startswith(prefix):
             out.append(tid)
     return out
@@ -130,7 +130,7 @@ def _by_id(soup: Soup, tid: str) -> Tag:
 
 def _add_style(tag: Tag, css: str) -> str:
     """Append ``css`` to a tag's inline ``style`` and return the prior style string."""
-    prior = tag.get("style", "")
+    prior = str(tag.get("style", ""))
     joined = (prior.rstrip("; ") + "; " + css).strip("; ") if prior else css
     tag["style"] = joined
     return prior
@@ -346,7 +346,7 @@ def _clip_overflow(soup: Soup, severity: str, rng: random.Random) -> dict:
 def _overflow_page(soup: Soup, severity: str, rng: random.Random) -> dict:
     """Widen a whole section past the viewport so the document scrolls horizontally."""
     width = {"mild": 2100, "moderate": 2500, "severe": 3000}[severity]
-    sections = [t["id"] for t in soup.find_all(attrs={"id": True}) if t.name == "section"]
+    sections = [str(t["id"]) for t in soup.find_all("section", id=True)]
     tid = _choose(rng, sections or ["hero"], "section")
     tag = _by_id(soup, tid)
     prior = _add_style(tag, f"width:{width}px;max-width:none")
@@ -522,9 +522,11 @@ def mutate(html: str, defect_class: str, severity: str, seed: int) -> MutationRe
         A :class:`MutationResult` with mutated HTML and the injection record.
 
     Raises:
-        KeyError: If ``defect_class`` is not registered.
         ValueError: If ``severity`` is invalid.
-        MutationError: If no suitable target element exists on the page.
+
+    Notes:
+        Registry lookup raises ``KeyError`` for an unknown class. The selected
+        mutator raises ``MutationError`` when the page has no suitable target.
     """
     if severity not in SEVERITIES:
         raise ValueError(f"severity must be one of {SEVERITIES}, got {severity!r}")

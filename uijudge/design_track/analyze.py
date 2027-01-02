@@ -252,9 +252,10 @@ def analyze_report(
     per_dim: dict[str, Any] = {}
     for dim in DIMENSIONS_BY_KEY:
         fit = bts.get(dim)
+        alpha = alphas.get(dim)
         per_dim[dim] = {
-            "alpha": alphas.get(dim),
-            "meets_alpha_gate": (alphas.get(dim) is not None and alphas[dim] >= ALPHA_GATE),
+            "alpha": alpha,
+            "meets_alpha_gate": (alpha is not None and alpha >= ALPHA_GATE),
             "cannot_tell_rate": ct.get(dim, 0.0),
             "bt_ranking": [(item, round(score, 4)) for item, score in (fit.ranking if fit else [])],
         }
