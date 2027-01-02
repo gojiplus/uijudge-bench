@@ -8,9 +8,9 @@ All notable changes to UIJudgeBench are documented here. The format follows
 
 ## [0.5.0] - 2027-01-02
 
-- Require Python 3.14 or later.
-
 ### Changed
+
+- Require Python 3.14 or later.
 
 - Allow LayoutLens 4 for the existing judge adapters. Historical benchmark
   results retain their recorded package versions.

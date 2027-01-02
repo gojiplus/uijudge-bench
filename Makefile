@@ -27,7 +27,7 @@ install:
 	uv run playwright install chromium
 
 lint:
-	uvx --from preen==0.6.2 preen check --only codespell --strict
+	uvx --python 3.14 --from preen==0.17.1 preen check --only codespell --strict
 	uv run ruff check uijudge/ tests/
 	uv run ruff format --check uijudge/ tests/
 
